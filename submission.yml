@@ -1,0 +1,18 @@
+version: 1.0
+setup:
+  - npm install --prefix backend
+  - npm install --prefix frontend
+  - npm install --prefix checkout-page
+  - npm install --prefix checkout-widget
+  - npm run build --prefix checkout-widget
+  - cp checkout-widget/webpack.config.js checkout-widget/webpack.config.js # Dummy copy
+start:
+  - docker-compose up -d --build
+test:
+  # Run basic check
+  - curl http://localhost:8000/health
+  - curl http://localhost:8000/api/v1/test/jobs/status
+verify:
+  - curl http://localhost:8000/api/v1/test/merchant
+shutdown:
+  - docker-compose down
